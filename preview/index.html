@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stow — Active Receipts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#102129',
+            surface: '#274d66',
+            primary: '#eac962',
+            accent: '#eac962',
+            text: '#F8FAFC',
+            muted: '#94A3B8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; background: #0B1120; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .iphone-frame { width: 390px; height: 844px; background: #000; border-radius: 48px; padding: 12px; box-shadow: 0 25px 60px -12px rgba(0,0,0,0.6); position: relative; overflow: hidden; }
+    .iphone-screen { width: 100%; height: 100%; background: #102129; border-radius: 40px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+    .dynamic-island { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; background: #000; border-radius: 20px; z-index: 50; }
+    .content { flex: 1; overflow-y: auto; scrollbar-width: none; }
+    .content::-webkit-scrollbar { display: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+  </style>
+</head>
+<body>
+  <div class="iphone-frame">
+    <div class="iphone-screen">
+      <div class="dynamic-island"></div>
+
+      <!-- Status Bar -->
+      <div class="h-12 w-full flex items-end justify-between px-7 pb-2 z-40 relative">
+        <span class="text-text text-sm font-semibold tracking-wide">9:41</span>
+        <div class="flex items-center gap-1.5 text-text">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"/></svg>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" x2="12.01" y1="20" y2="20"/></svg>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="16" height="10" x="2" y="7" rx="2"/><line x1="22" x2="22" y1="11" y2="13"/></svg>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="content animate-fade-in">
+        <div class="px-5 pt-3 pb-28">
+          <!-- Header -->
+          <div class="flex items-center justify-between mb-6">
+            <h1 class="text-[28px] font-bold text-text tracking-tight">Active Receipts</h1>
+            <button class="p-2 rounded-full active:bg-white/5 transition-colors">
+              <svg class="w-6 h-6 text-text" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+
+          <!-- Search -->
+          <div class="flex items-center bg-surface rounded-xl px-4 py-3.5 border border-white/5 mb-4">
+            <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" placeholder="Search receipts..." class="bg-transparent border-none outline-none text-text placeholder-muted flex-1 ml-3 text-sm">
+          </div>
+
+          <!-- Filters -->
+          <div class="flex gap-2 mb-6">
+            <button class="px-4 py-2 rounded-full bg-primary text-background text-sm font-semibold shadow-sm">All</button>
+            <button class="px-4 py-2 rounded-full bg-surface text-muted text-sm font-medium border border-white/10">Expiring</button>
+            <button class="px-4 py-2 rounded-full bg-surface text-muted text-sm font-medium border border-white/10">High Value</button>
+          </div>
+
+          <!-- Receipt List -->
+          <div class="flex flex-col gap-3">
+            <!-- Card 1: Urgent -->
+            <div class="bg-surface rounded-xl p-4 border border-white/5 flex gap-3 items-start shadow-sm">
+              <div class="w-12 h-12 rounded-lg bg-background/60 flex items-center justify-center shrink-0 border border-white/5">
+                <svg class="w-6 h-6 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M16 16H8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-text font-semibold text-base truncate">Nike Store</h3>
+                  <span class="text-primary font-bold text-base shrink-0">$127.50</span>
+                </div>
+                <div class="mt-1 flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-background/50 text-muted text-xs font-medium border border-white/5">Clothing</span>
+                </div>
+                <div class="mt-2.5 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                  <span class="text-red-400 text-xs font-semibold">1 day left</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-surface rounded-xl p-4 border border-white/5 flex gap-3 items-start shadow-sm">
+              <div class="w-12 h-12 rounded-lg bg-background/60 flex items-center justify-center shrink-0 border border-white/5">
+                <svg class="w-6 h-6 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M16 16H8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-text font-semibold text-base truncate">Best Buy</h3>
+                  <span class="text-primary font-bold text-base shrink-0">$349.99</span>
+                </div>
+                <div class="mt-1 flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-background/50 text-muted text-xs font-medium border border-white/5">Electronics</span>
+                </div>
+                <div class="mt-2.5 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-muted text-xs font-medium">3 days left</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-surface rounded-xl p-4 border border-white/5 flex gap-3 items-start shadow-sm">
+              <div class="w-12 h-12 rounded-lg bg-background/60 flex items-center justify-center shrink-0 border border-white/5">
+                <svg class="w-6 h-6 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M16 16H8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-text font-semibold text-base truncate">Target</h3>
+                  <span class="text-primary font-bold text-base shrink-0">$89.47</span>
+                </div>
+                <div class="mt-1 flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-background/50 text-muted text-xs font-medium border border-white/5">Home</span>
+                </div>
+                <div class="mt-2.5 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-muted text-xs font-medium">5 days left</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-surface rounded-xl p-4 border border-white/5 flex gap-3 items-start shadow-sm">
+              <div class="w-12 h-12 rounded-lg bg-background/60 flex items-center justify-center shrink-0 border border-white/5">
+                <svg class="w-6 h-6 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M16 16H8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-text font-semibold text-base truncate">Whole Foods</h3>
+                  <span class="text-primary font-bold text-base shrink-0">$64.23</span>
+                </div>
+                <div class="mt-1 flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-background/50 text-muted text-xs font-medium border border-white/5">Groceries</span>
+                </div>
+                <div class="mt-2.5 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-muted text-xs font-medium">11 days left</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="bg-surface rounded-xl p-4 border border-white/5 flex gap-3 items-start shadow-sm">
+              <div class="w-12 h-12 rounded-lg bg-background/60 flex items-center justify-center shrink-0 border border-white/5">
+                <svg class="w-6 h-6 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M16 16H8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-text font-semibold text-base truncate">Home Depot</h3>
+                  <span class="text-primary font-bold text-base shrink-0">$245.00</span>
+                </div>
+                <div class="mt-1 flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-background/50 text-muted text-xs font-medium border border-white/5">Home</span>
+                </div>
+                <div class="mt-2.5 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-muted text-xs font-medium">13 days left</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="bg-surface rounded-xl p-4 border border-white/5 flex gap-3 items-start shadow-sm">
+              <div class="w-12 h-12 rounded-lg bg-background/60 flex items-center justify-center shrink-0 border border-white/5">
+                <svg class="w-6 h-6 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M16 16H8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-text font-semibold text-base truncate">Apple Store</h3>
+                  <span class="text-primary font-bold text-base shrink-0">$1,249.00</span>
+                </div>
+                <div class="mt-1 flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-background/50 text-muted text-xs font-medium border border-white/5">Electronics</span>
+                </div>
+                <div class="mt-2.5 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-muted text-xs font-medium">17 days left</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAB -->
+      <button class="absolute bottom-24 right-5 w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-2xl shadow-black/50 z-30 active:scale-95 transition-transform">
+        <svg class="w-7 h-7 text-background" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+      </button>
+
+      <!-- Tab Bar -->
+      <div class="absolute bottom-0 left-0 right-0 h-[88px] bg-background/95 backdrop-blur-md border-t border-white/10 flex items-start justify-around pt-3 z-30">
+        <button class="flex flex-col items-center gap-1 w-16">
+          <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M16 16H8"/></svg>
+          <span class="text-[10px] font-medium text-primary">Active</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 w-16">
+          <svg class="w-6 h-6 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="text-[10px] font-medium text-muted">History</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 w-16">
+          <svg class="w-6 h-6 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="text-[10px] font-medium text-muted">Settings</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
